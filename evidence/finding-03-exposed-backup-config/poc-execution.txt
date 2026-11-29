@@ -1,0 +1,14 @@
+Exposed Backup Configuration PoC
+================================
+Directory HTTP Status: 200
+Backup HTTP Status: 200
+Backup filename publicly listed: True
+
+Finding confirmed: exposed backup configuration.
+Authentication required: No
+Exposed configuration fields:
+- db_server
+- db_database
+- db_user
+- db_password
+Password value: [REDACTED]
