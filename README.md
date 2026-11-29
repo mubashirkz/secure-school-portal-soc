@@ -1,3 +1,4 @@
+
 # Secure the School Portal — Detection, Response, and Handover
 
 **Client:** Ezitech
@@ -6,7 +7,7 @@
 
 **Author:** Mubashir Ahmad
 
-**Status:** Task 1 — Lab Setup and Threat Modeling
+**Status:** Task 2 — Vulnerability Assessment Completed; Detection Engineering Pending
 
 ## 1. Project Overview
 
@@ -50,17 +51,17 @@ The initial threat model focuses on two important areas:
 
 The assessment uses STRIDE to identify potential security threats.
 
-**Initial top five risks:**
+The following risks were initially identified and have been supplemented by findings from the vulnerability assessment.
 
-| Risk | Initial Severity |
+| Risk | Assessment Status |
 |---|---|
-| SQL Injection | Critical |
-| Broken Authentication | Critical |
-| Broken Access Control | Critical |
-| Session Hijacking | High |
-| Denial of Service | High |
+| SQL Injection | Confirmed in DVWA lab |
+| Broken Authentication | Requires separate validation |
+| Broken Access Control | Requires separate validation |
+| Session Hijacking | Requires separate validation |
+| Denial of Service | Requires separate validation |
 
-These are preliminary qualitative risk ratings. They will be validated and refined during the vulnerability assessment.
+These results apply to the isolated testing environment. They do not establish that the fictional school portal or a real production application contains the same vulnerabilities.
 
 See [Threat Model](threat-model/threat-model.md) for the detailed analysis.
 
@@ -80,4 +81,155 @@ The local environment includes:
 | Container Networking | Docker bridge network |
 | Version Control | Git and GitHub |
 
-DVWA and Elasticsearch run
+DVWA and Elasticsearch run in the isolated local Docker environment.
+
+**Lab endpoints:**
+
+- DVWA: `http://127.0.0.1:8080`
+- Elasticsearch: `http://127.0.0.1:9200`
+
+The lab is intended for controlled security testing and demonstration purposes.
+
+See [Lab Setup Guide](lab/README.md) for setup details.
+
+## 1. Vulnerability Assessment — Task 2
+
+Five findings have been documented and supported by evidence from the local DVWA environment.
+
+| ID | Finding | CWE | Provisional Severity |
+|---|---|---|---|
+| F-01 | SQL Injection | CWE-89 | High |
+| F-02 | Local File Inclusion | CWE-98 | High |
+| F-03 | Exposed Backup Configuration File | CWE-530 | High |
+| F-04 | OS Command Injection | CWE-78 | High |
+| F-05 | Unrestricted PHP File Upload | CWE-434 | High |
+
+Severity ratings are provisional and based on the demonstrated behavior in the intentionally vulnerable lab. They must not be interpreted as confirmed risk ratings for a production school portal.
+
+### Finding documentation
+
+Each finding includes a report describing the affected component, reproduction steps, impact, classification, remediation, and assessment limitations.
+
+- [Finding 01 — SQL Injection](findings/finding-01-sql-injection/finding.md)
+- [Finding 02 — Local File Inclusion](findings/finding-02-lfi/finding.md)
+- [Finding 03 — Exposed Backup Configuration](findings/finding-03-exposed-backup-config/finding.md)
+- [Finding 04 — OS Command Injection](findings/finding-04-command-injection/finding.md)
+- [Finding 05 — Unrestricted PHP File Upload](findings/finding-05-file-upload/finding.md)
+
+### Proof-of-concept scripts
+
+The following scripts automate controlled verification of the findings:
+
+- `poc/sql_injection_poc.py`
+- `poc/lfi_poc.py`
+- `poc/exposed_backup_config_poc.py`
+- `poc/command_injection_poc.py`
+- `poc/file_upload_poc.py`
+
+The proof-of-concept scripts are intended for the authorized local lab only.
+
+### Evidence
+
+Screenshots and execution records are stored under:
+
+- `evidence/finding-01-sql-injection/`
+- `evidence/finding-02-lfi/`
+- `evidence/finding-03-exposed-backup-config/`
+- `evidence/finding-04-command-injection/`
+- `evidence/finding-05-file-upload/`
+
+Evidence includes screenshots, sanitized output, and PoC execution records where available.
+
+## 2. Detection Engineering — Planned
+
+The next phase will focus on converting observed attack behavior into security monitoring and detection capabilities.
+
+Planned activities include:
+
+- Reviewing actual DVWA and Apache access logs.
+- Identifying observable HTTP requests and relevant parameters.
+- Determining which events are recorded by default and which require additional logging.
+- Developing Sigma rules for relevant attack techniques.
+- Testing detection logic against representative lab events.
+- Documenting detection coverage and limitations.
+
+Apache access logs generally record request lines and query strings, but do not normally record POST request bodies. Additional logging may be needed to observe POST parameters such as command-injection inputs and file-upload details.
+
+No detection rule should be considered validated until it has been tested against suitable log data.
+
+## 3. Incident Response — Planned
+
+The incident response phase will cover:
+
+- Alert triage and initial validation.
+- Investigation and evidence collection.
+- Severity assessment and escalation.
+- Containment and remediation recommendations.
+- Incident documentation and lessons learned.
+
+A tabletop exercise will be used to demonstrate the response process.
+
+## 4. Repository Structure
+
+```text
+secure-school-portal-soc/
+│
+├── docs/
+│   ├── architecture-decision-record.md
+│   └── rules-of-engagement.md
+│
+├── evidence/
+│   ├── finding-01-sql-injection/
+│   ├── finding-02-lfi/
+│   ├── finding-03-exposed-backup-config/
+│   ├── finding-04-command-injection/
+│   └── finding-05-file-upload/
+│
+├── findings/
+│   ├── finding-01-sql-injection/
+│   ├── finding-02-lfi/
+│   ├── finding-03-exposed-backup-config/
+│   ├── finding-04-command-injection/
+│   └── finding-05-file-upload/
+│
+├── lab/
+│   └── README.md
+│
+├── poc/
+│   ├── sql_injection_poc.py
+│   ├── lfi_poc.py
+│   ├── exposed_backup_config_poc.py
+│   ├── command_injection_poc.py
+│   └── file_upload_poc.py
+│
+├── threat-model/
+│   └── threat-model.md
+│
+└── README.md
+```
+
+## 5. Security and Testing Limitations
+
+- All vulnerability testing was conducted against intentionally vulnerable DVWA in an isolated local lab.
+- No real student or school data was accessed.
+- Findings demonstrate weaknesses in the tested DVWA configuration, not confirmed vulnerabilities in a production school portal.
+- Severity ratings are provisional.
+- Detection engineering and incident response activities remain separate project phases until their testing and documentation are complete.
+
+## 6. Project Progress
+
+| Phase | Status |
+|---|---|
+| Task 1 — Lab Setup and Threat Modeling | Completed |
+| Task 2 — Vulnerability Assessment | Five findings documented |
+| Task 3 — Detection Engineering | Pending |
+| Task 4 — Incident Response | Pending |
+| Task 5 — Final Documentation and Handover | Pending |
+
+## 7. Author
+
+**Prepared by:** Mubashir Ahmad
+
+**Project:** Secure the School Portal — Detection, Response, and Handover
+
+**Organization:** Ezitech
