@@ -62,7 +62,7 @@ This assessment did not test persistence, privilege escalation, or access to unr
 ## 6. Classification
 
 - CWE: CWE-434 — Unrestricted Upload of File with Dangerous Type.
-- OWASP Top 10 (2021): A04 — Insecure Design.
+- OWASP Top 10 (2021): A05:2021 — Security Misconfiguration.
 - Provisional Severity: High.
 
 The severity is provisional and should be reviewed against the real application's authentication requirements, upload restrictions, and server configuration.
