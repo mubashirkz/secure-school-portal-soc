@@ -1,0 +1,11 @@
+Authentication: SUCCESS
+
+File Upload Test
+================
+Upload HTTP Status: 200
+Upload accepted: True
+Execution HTTP Status: 200
+PHP execution confirmed: True
+Execution marker: PHP_UPLOAD_EXECUTION_CONFIRMED
+
+Finding confirmed: unrestricted PHP file upload.
