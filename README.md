@@ -1,4 +1,3 @@
-
 # Secure the School Portal — Detection, Response, and Handover
 
 **Client:** Ezitech
@@ -7,7 +6,7 @@
 
 **Author:** Mubashir Ahmad
 
-**Status:** Task 2 — Vulnerability Assessment Completed; Detection Engineering Pending
+**Status:** Task 3 — Sigma Detection Engineering Completed; Incident Response Pending
 
 ## 1. Project Overview
 
@@ -92,7 +91,7 @@ The lab is intended for controlled security testing and demonstration purposes.
 
 See [Lab Setup Guide](lab/README.md) for setup details.
 
-## 1. Vulnerability Assessment — Task 2
+## 6. Vulnerability Assessment — Task 2
 
 Five findings have been documented and supported by evidence from the local DVWA environment.
 
@@ -140,24 +139,68 @@ Screenshots and execution records are stored under:
 
 Evidence includes screenshots, sanitized output, and PoC execution records where available.
 
-## 2. Detection Engineering — Planned
+## 7. Detection Engineering — Task 3
 
-The next phase will focus on converting observed attack behavior into security monitoring and detection capabilities.
+Three Sigma detection rules were developed and tested using Apache access logs generated during the vulnerability assessment.
 
-Planned activities include:
+The selected attack vectors are:
 
-- Reviewing actual DVWA and Apache access logs.
-- Identifying observable HTTP requests and relevant parameters.
-- Determining which events are recorded by default and which require additional logging.
-- Developing Sigma rules for relevant attack techniques.
-- Testing detection logic against representative lab events.
-- Documenting detection coverage and limitations.
+1. SQL Injection
+2. OS Command Injection
+3. PHP File Upload Activity
 
-Apache access logs generally record request lines and query strings, but do not normally record POST request bodies. Additional logging may be needed to observe POST parameters such as command-injection inputs and file-upload details.
+### Sigma detection rules
 
-No detection rule should be considered validated until it has been tested against suitable log data.
+| Rule | Detection Purpose | Severity |
+|---|---|---|
+| `detect_sql_injection.yml` | Detects SQL injection patterns in requests to the DVWA SQL injection endpoint | High |
+| `detect_command_injection.yml` | Detects POST requests to the DVWA command injection endpoint | Medium |
+| `detect_file_upload.yml` | Detects GET requests accessing PHP files in the uploads directory | Medium |
 
-## 3. Incident Response — Planned
+### Testing and validation
+
+The rules were:
+
+- Validated using Sigma CLI.
+- Converted into Lucene queries.
+- Tested against PoC-generated Apache access log records indexed in Elasticsearch.
+- Reviewed and tuned to reduce false positives.
+
+**Final test results:**
+
+| Detection Rule | Matching Events | Result |
+|---|---:|---|
+| SQL Injection | 1 | Passed |
+| Command Injection | 2 | Passed |
+| PHP File Upload | 1 | Passed |
+
+All three rules passed Sigma validation with zero errors, zero condition errors, and zero validation issues.
+
+The File Upload rule was tuned to focus on access to PHP files in the uploads directory rather than alerting on every upload request.
+
+### Detection documentation
+
+- [Sigma Testing Report](docs/detection/sigma-testing-report.md)
+
+Detection rules, test logs, and generated Lucene queries are stored under:
+
+- `sigma/rules/`
+- `sigma/tests/`
+- `sigma/results/`
+
+### Detection limitations
+
+Standard Apache access logs generally record HTTP request lines and query strings but do not record POST request bodies.
+
+Therefore:
+
+- The Command Injection rule detects endpoint POST requests, not the actual submitted command.
+- The File Upload rule detects subsequent access to a PHP file, not the uploaded file contents.
+- The SQL Injection rule detects matching request patterns but an HTTP 200 response alone does not prove successful exploitation.
+
+The testing dataset is a small controlled lab dataset, not a production-scale detection evaluation.
+
+## 8. Incident Response — Planned
 
 The incident response phase will cover:
 
@@ -169,12 +212,14 @@ The incident response phase will cover:
 
 A tabletop exercise will be used to demonstrate the response process.
 
-## 4. Repository Structure
+## 9. Repository Structure
 
 ```text
 secure-school-portal-soc/
 │
 ├── docs/
+│   ├── detection/
+│   │   └── sigma-testing-report.md
 │   ├── architecture-decision-record.md
 │   └── rules-of-engagement.md
 │
@@ -202,31 +247,37 @@ secure-school-portal-soc/
 │   ├── command_injection_poc.py
 │   └── file_upload_poc.py
 │
+├── sigma/
+│   ├── rules/
+│   ├── tests/
+│   └── results/
+│
 ├── threat-model/
 │   └── threat-model.md
 │
 └── README.md
 ```
 
-## 5. Security and Testing Limitations
+## 10. Security and Testing Limitations
 
 - All vulnerability testing was conducted against intentionally vulnerable DVWA in an isolated local lab.
 - No real student or school data was accessed.
 - Findings demonstrate weaknesses in the tested DVWA configuration, not confirmed vulnerabilities in a production school portal.
 - Severity ratings are provisional.
-- Detection engineering and incident response activities remain separate project phases until their testing and documentation are complete.
+- Detection rules were tested against a small set of controlled PoC-generated log records.
+- The detection rules have logging visibility limitations, particularly for HTTP POST request bodies.
 
-## 6. Project Progress
+## 11. Project Progress
 
 | Phase | Status |
 |---|---|
 | Task 1 — Lab Setup and Threat Modeling | Completed |
 | Task 2 — Vulnerability Assessment | Five findings documented |
-| Task 3 — Detection Engineering | Pending |
+| Task 3 — Detection Engineering | Three Sigma rules tested and documented |
 | Task 4 — Incident Response | Pending |
 | Task 5 — Final Documentation and Handover | Pending |
 
-## 7. Author
+## 12. Author
 
 **Prepared by:** Mubashir Ahmad
 
