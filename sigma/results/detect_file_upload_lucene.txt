@@ -1,0 +1,1 @@
+message:*POST\ \/vulnerabilities\/upload\/* OR (message:*GET\ \/hackable\/uploads\/* AND message:*.php\ HTTP\/1.1*)

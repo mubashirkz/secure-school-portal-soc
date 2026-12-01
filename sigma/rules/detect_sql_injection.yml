@@ -1,0 +1,31 @@
+
+title: SQL Injection Attempt Against DVWA
+id: 7c9a1e42-5d31-4b68-9f20-123456789abc
+status: experimental
+description: Detects SQL injection patterns in HTTP requests to the DVWA SQL injection endpoint.
+author: Mubashir Ahmad
+date: 2026/11/30
+references:
+    - https://owasp.org/Top10/A03_2021-Injection/
+tags:
+    - attack.initial-access
+    - attack.t1190
+
+logsource:
+    category: webserver
+    product: apache
+
+detection:
+    selection_endpoint:
+        message|contains: '/vulnerabilities/sqli/'
+    selection_sqli_payload:
+        message|contains:
+            - '%27+OR+%271%27%3D%271'
+            - "' OR '1'='1"
+    condition: selection_endpoint and selection_sqli_payload
+
+falsepositives:
+    - Authorized SQL injection security testing
+    - Requests containing SQL syntax as legitimate application data
+
+level: high

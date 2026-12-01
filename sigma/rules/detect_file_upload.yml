@@ -1,0 +1,29 @@
+title: PHP File Upload Activity Against DVWA
+id: 3b7d9e21-4f62-4a85-bc13-6e9f2d5a7081
+status: experimental
+description: Detects HTTP GET requests accessing PHP files in the DVWA uploads directory, which may indicate execution of an uploaded malicious file.
+author: Mubashir Ahmad
+date: "2026/12/01"
+references:
+    - https://attack.mitre.org/techniques/T1190/
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.persistence
+    - attack.t1505.003
+
+logsource:
+    category: webserver
+    product: apache
+
+detection:
+    selection_php_access:
+        message|contains|all:
+            - 'GET /hackable/uploads/'
+            - '.php HTTP/1.1'
+    condition: selection_php_access
+falsepositives:
+    - Authorized file upload testing
+    - Legitimate access to uploaded files
+
+level: medium

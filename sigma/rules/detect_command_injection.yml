@@ -1,0 +1,27 @@
+title: Command Injection Endpoint POST Attempt Against DVWA
+id: 8a4e2c71-6f93-4b25-a1d8-9c7e5f3b2d10
+status: experimental
+description: Detects POST requests to the DVWA command injection endpoint. Standard Apache access logs do not capture the POST body, so this rule detects endpoint access rather than the injected command itself.
+author: Mubashir Ahmad
+date: "2026/12/01"
+references:
+    - https://attack.mitre.org/techniques/T1190/
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    category: webserver
+    product: apache
+
+detection:
+    selection:
+        message|contains: 'POST /vulnerabilities/exec/'
+    condition: selection
+
+falsepositives:
+    - Authorized command injection security testing
+    - Legitimate access to the DVWA command injection module
+
+level: medium
