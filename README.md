@@ -6,7 +6,7 @@
 
 **Author:** Mubashir Ahmad
 
-**Status:** Task 3 — Sigma Detection Engineering Completed; Incident Response Pending
+**Status:** Task 4 — Incident Response Runbook and Tabletop Exercise Completed
 
 ## 1. Project Overview
 
@@ -200,18 +200,52 @@ Therefore:
 
 The testing dataset is a small controlled lab dataset, not a production-scale detection evaluation.
 
-## 8. Incident Response — Planned
+## 8. Incident Response — Task 4
 
-The incident response phase will cover:
+The incident response phase developed procedures for handling three attack vectors identified during the vulnerability assessment and detection engineering phases.
 
-- Alert triage and initial validation.
+### Incident response runbook
+
+The runbook covers the following attack vectors:
+
+1. SQL Injection
+2. OS Command Injection
+3. Malicious PHP File Upload
+
+For each attack vector, the runbook provides procedures for:
+
+- Detection and initial validation.
 - Investigation and evidence collection.
-- Severity assessment and escalation.
-- Containment and remediation recommendations.
-- Incident documentation and lessons learned.
+- Containment.
+- Eradication.
+- Recovery and verification.
+- Escalation and communication.
 
-A tabletop exercise will be used to demonstrate the response process.
+The procedures are documented in:
 
+- [Incident Response Runbook](docs/incident-response/incident-response-runbook.md)
+
+### Tabletop exercise
+
+A tabletop exercise was conducted using a simulated SQL Injection incident in the local DVWA environment.
+
+The exercise documented:
+
+- Alert identification and investigation.
+- Analysis of Apache access log evidence.
+- Simulated containment and remediation decisions.
+- Recovery verification requirements.
+- Lessons learned and improvement opportunities.
+
+The exercise used historical lab evidence. No production system or real school data was involved, and containment and recovery actions were simulated rather than executed.
+
+See [Tabletop Exercise Log](docs/incident-response/tabletop-exercise-log.md) for the full exercise record.
+
+### Improvements and lessons learned
+
+The tabletop exercise identified improvements to incident response procedures, including better log correlation, evidence handling, escalation, and recovery verification.
+
+These improvements were incorporated into version 1.1 of the incident response runbook.
 ## 9. Repository Structure
 
 ```text
@@ -220,6 +254,9 @@ secure-school-portal-soc/
 ├── docs/
 │   ├── detection/
 │   │   └── sigma-testing-report.md
+│   ├── incident-response/
+│   │   ├── incident-response-runbook.md
+│   │   └── tabletop-exercise-log.md
 │   ├── architecture-decision-record.md
 │   └── rules-of-engagement.md
 │
@@ -268,15 +305,13 @@ secure-school-portal-soc/
 - The detection rules have logging visibility limitations, particularly for HTTP POST request bodies.
 
 ## 11. Project Progress
-
 | Phase | Status |
 |---|---|
 | Task 1 — Lab Setup and Threat Modeling | Completed |
 | Task 2 — Vulnerability Assessment | Five findings documented |
 | Task 3 — Detection Engineering | Three Sigma rules tested and documented |
-| Task 4 — Incident Response | Pending |
+| Task 4 — Incident Response | Runbook and tabletop exercise completed |
 | Task 5 — Final Documentation and Handover | Pending |
-
 ## 12. Author
 
 **Prepared by:** Mubashir Ahmad
